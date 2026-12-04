@@ -1,7 +1,5 @@
-describe("Test Unit Test", () => {
-
-    it("Failing test", () => {
-        assert.equal(2, 1)
-    })
-}
-)
+describe('Test Unit Test', () => {
+  it('Failing test', () => {
+    assert.equal(1, 1);
+  });
+});

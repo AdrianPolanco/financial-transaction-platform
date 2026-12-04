@@ -7,7 +7,7 @@ export class AppController {
 
   @Get()
   getHello(): string {
-    console.log("sk_srre")
+    console.log('sk_srre');
     return this.appService.getHello();
   }
 }
