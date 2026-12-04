@@ -1,0 +1,7 @@
+# Prettier ya ignora lo que está en .gitignore.
+# La documentación en Markdown se edita a mano.
+*.md
+# Lo genera npm.
+package-lock.json
+# Archivos locales de herramientas.
+.claude/
