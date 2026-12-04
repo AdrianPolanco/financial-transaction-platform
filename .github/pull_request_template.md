@@ -1,6 +1,6 @@
 ## Qué cambia y por qué
 
-<!-- Una o dos frases. Indica la fase del README y enlaza el ticket si existe. -->
+<!-- Una o dos frases. Indica la fase del documento de arquitectura y enlaza el ticket si existe. -->
 
 ## Cómo lo probé
 
@@ -14,7 +14,7 @@ Leí mi propio diff en GitHub antes de integrar.
 - [ ] Hay un test que falla sin este cambio (o explico por qué no aplica)
 - [ ] No hay secretos, claves, certificados, `.env`, datos reales ni información de un empleador
 - [ ] No se registran secretos, tokens ni datos sensibles en logs
-- [ ] Se respetan las reglas de dependencia entre capas y módulos (README, sección 10.4)
+- [ ] Se respetan las reglas de dependencia entre capas y módulos (`docs/architecture/arquitectura.md`, sección 10.4)
 - [ ] Actualicé el README o `AGENTS.md` si cambió un comando, el stack o un invariante
 - [ ] Si agregué una dependencia o tomé una decisión de arquitectura, dejé escrita la razón (ADR o esta descripción)
 
@@ -34,4 +34,4 @@ Leí mi propio diff en GitHub antes de integrar.
 
 ## Notas para mí en el futuro
 
-<!-- Qué falló, por qué y cómo se resolvió (para la bitácora del README). Borra esta sección si no hubo hallazgos. -->
+<!-- Qué falló, por qué y cómo se resolvió (para `docs/bitacora/`). Borra esta sección si no hubo hallazgos. -->
