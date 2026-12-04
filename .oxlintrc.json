@@ -1,9 +1,123 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "rules": {
-    "typescript/no-explicit-any": "off",
-    "typescript/no-floating-promises": "error"
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
   },
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/await-thenable": "error",
+    "typescript/require-await": "error",
+    "typescript/return-await": ["error", "in-try-catch"],
+    "typescript/only-throw-error": "error",
+    "typescript/prefer-promise-reject-errors": "error",
+
+    // Un módulo de NestJS es una clase vacía con decorador.
+    "typescript/no-extraneous-class": ["error", { "allowWithDecorator": true }],
+    // `import 'reflect-metadata'` y similares son válidos.
+    "import/no-unassigned-import": "off"
+
+    // ───────────────────────────────────────────────────────────────────────
+    // LÍMITES ENTRE MÓDULOS (README, sección 10.4) — EJEMPLO, aún sin activar.
+    //
+    // Regla: desde fuera de un módulo solo se importa su `index.ts`
+    // (en el código, `../payments/index.js`). `index.ts` exporta lo público,
+    // incluido `PaymentsModule`, para que `app.module.ts` también pase por él.
+    //
+    // Al crear el PRIMER módulo (por ejemplo `src/payments/`):
+    //   1. Crea `src/payments/index.ts`.
+    //   2. Descomenta el bloque de abajo (y pon una coma después de la última
+    //      regla de arriba).
+    //   3. Descomenta en "overrides" el bloque de `src/payments/**` y el de `test/**`.
+    //
+    // Al crear CADA módulo nuevo (por ejemplo `src/refunds/`):
+    //   a. Añade su patrón a esta lista global.
+    //   b. Añade ese mismo patrón a los overrides de TODOS los demás módulos.
+    //   c. Crea su override con los patrones de todos MENOS el suyo.
+    //   Motivo: un override REEMPLAZA la regla completa, no la combina.
+    //   Con un solo módulo, su lista quedaría vacía: en su override usa
+    //   "no-restricted-imports": "off".
+    //
+    // Pruébalo siempre: importa a propósito una ruta interna de otro módulo,
+    // ejecuta `npm run lint`, comprueba que falla y borra el import.
+    // Limitación: no revisa `import()` dinámicos.
+    //
+    // >>> ejemplo:global
+    // "no-restricted-imports": ["error", { "patterns": [
+    //   {
+    //     "group": ["**/payments/**", "!**/payments/index.js"],
+    //     "message": "Importa payments solo desde su index.ts."
+    //   },
+    //   {
+    //     "group": ["**/refunds/**", "!**/refunds/index.js"],
+    //     "message": "Importa refunds solo desde su index.ts."
+    //   }
+    // ] }]
+    // <<< ejemplo:global
+  },
+  "overrides": [
+    // >>> ejemplo:overrides
+    // // payments importa libremente su interior; de refunds, solo el index.
+    // {
+    //   "files": ["src/payments/**"],
+    //   "rules": {
+    //     "no-restricted-imports": ["error", { "patterns": [
+    //       {
+    //         "group": ["**/refunds/**", "!**/refunds/index.js"],
+    //         "message": "Importa refunds solo desde su index.ts."
+    //       }
+    //     ] }]
+    //   }
+    // },
+    // // refunds importa libremente su interior; de payments, solo el index.
+    // {
+    //   "files": ["src/refunds/**"],
+    //   "rules": {
+    //     "no-restricted-imports": ["error", { "patterns": [
+    //       {
+    //         "group": ["**/payments/**", "!**/payments/index.js"],
+    //         "message": "Importa payments solo desde su index.ts."
+    //       }
+    //     ] }]
+    //   }
+    // },
+    // // Opcional, regla por capa: `domain` sin framework ni I/O. Va DESPUÉS
+    // // del override del módulo y repite sus patrones, porque lo reemplaza.
+    // {
+    //   "files": ["src/payments/domain/**"],
+    //   "rules": {
+    //     "no-restricted-imports": ["error", { "patterns": [
+    //       {
+    //         "group": ["**/refunds/**", "!**/refunds/index.js"],
+    //         "message": "Importa refunds solo desde su index.ts."
+    //       },
+    //       {
+    //         "group": ["@nestjs/*", "pg", "stripe", "amqplib"],
+    //         "message": "domain no depende de NestJS ni de librerías de I/O."
+    //       },
+    //       {
+    //         "group": ["**/application/**", "**/infrastructure/**", "**/presentation/**"],
+    //         "message": "domain no importa capas externas."
+    //       }
+    //     ] }]
+    //   }
+    // },
+    // // Los tests pueden entrar al interior de los módulos.
+    // {
+    //   "files": ["test/**"],
+    //   "rules": { "no-restricted-imports": "off" }
+    // }
+    // <<< ejemplo:overrides
+  ],
   "env": {
     "node": true
   }

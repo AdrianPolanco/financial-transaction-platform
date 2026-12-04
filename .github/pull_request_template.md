@@ -10,7 +10,7 @@
 
 Leí mi propio diff en GitHub antes de integrar.
 
-- [ ] `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run test:e2e` y `npm run build` pasan en local
+- [ ] `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run test:e2e` y `npm run build` pasan en local
 - [ ] Hay un test que falla sin este cambio (o explico por qué no aplica)
 - [ ] No hay secretos, claves, certificados, `.env`, datos reales ni información de un empleador
 - [ ] No se registran secretos, tokens ni datos sensibles en logs
