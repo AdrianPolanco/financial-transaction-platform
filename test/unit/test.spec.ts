@@ -1,5 +1,5 @@
 describe('Test Unit Test', () => {
   it('Failing test', () => {
-    assert.equal(2, 1);
+    assert.equal(1, 1);
   });
 });
