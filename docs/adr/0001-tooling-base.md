@@ -9,7 +9,7 @@
 
 NestJS resuelve la inyección por constructor leyendo la metadata `design:paramtypes`. Esa metadata no existe en JavaScript: la genera el compilador cuando hay decoradores y `experimentalDecorators` más `emitDecoratorMetadata` están activos. Cada herramienta que transforma TypeScript (build y tests) debe emitirla por su cuenta. Si no lo hace, Nest instancia la clase sin errores al arrancar el módulo de test y la dependencia queda en `undefined`.
 
-El README (§13 y §16) partía de dos supuestos que ya no se cumplen en este repositorio:
+El [documento de arquitectura](../architecture/arquitectura.md) (entonces `README.md`; §13 y §16) partía de dos supuestos que ya no se cumplen en este repositorio:
 
 | Supuesto del README | Estado real |
 |---|---|

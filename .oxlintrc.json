@@ -27,7 +27,7 @@
     "import/no-unassigned-import": "off"
 
     // ───────────────────────────────────────────────────────────────────────
-    // LÍMITES ENTRE MÓDULOS (README, sección 10.4) — EJEMPLO, aún sin activar.
+    // LÍMITES ENTRE MÓDULOS (docs/architecture/arquitectura.md, sección 10.4) — EJEMPLO, aún sin activar.
     //
     // Regla: desde fuera de un módulo solo se importa su `index.ts`
     // (en el código, `../payments/index.js`). `index.ts` exporta lo público,

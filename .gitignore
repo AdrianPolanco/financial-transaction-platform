@@ -46,6 +46,9 @@ lerna-debug.log*
 .env.production.local
 .env.local
 
+# Versionado en este repo, aunque un gitignore global lo excluya
+!/CLAUDE.md
+
 # temp directory
 .temp
 .tmp
