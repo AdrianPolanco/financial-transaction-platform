@@ -33,6 +33,9 @@ jobs:
       - name: Run linter
         run: npm run lint
 
+      - name: Run format
+        run: npm run format
+
       - name: Run format check
         run: npm run format:check
 
@@ -47,3 +50,10 @@ jobs:
 
       - name: Run build
         run: npm run build
+
+      - name: Smoke test of the build
+        run: |
+          node dist/main.js &
+          PID=$!
+          curl --fail --retry 10 --retry-delay 1 --retry-connrefused http://localhost:3000/
+          kill $PID 
