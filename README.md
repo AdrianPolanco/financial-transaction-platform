@@ -1185,6 +1185,8 @@ Cada fase deja algo funcionando, con criterios verificables. No se avanza a más
 
 **Nota sobre el ADR de tooling.** El scaffold de NestJS ya trae Jest con `ts-jest` y el script `npm run test`, así que los tests corren desde el primer día. Lo que no hace el comando `nest` (`nest start`, `nest build`) es ejecutar tests: los ejecuta Jest, cableado por el scaffold. La decisión del ADR es mantener Jest o cambiarlo. Si se cambia a Vitest u otro ejecutor basado en `esbuild`, hay una trampa: Nest necesita que el compilador emita la metadata de decoradores (`emitDecoratorMetadata`), y `esbuild` no lo hace; sin configurar SWC o `tsc`, la inyección de dependencias entrega `undefined` donde se esperaba un servicio.
 
+> **Actualización (2026-12-04):** el repositorio corre Vitest 4 sobre Vite 8, que transforma con Oxc (no con `esbuild`) y sí emite la metadata sin SWC. Decisión y evidencia en [ADR-001](docs/adr/0001-tooling-base.md).
+
 ### Fase 1 — Dominio y API en memoria
 **Se hace:** `Money`; máquina de estados; puerto y Fake del gateway; repositorio en memoria; casos de uso y endpoints de crear y consultar pagos con DTOs validados; manejo de errores; experimentos de runtime; SonarQube, Dependabot y CodeQL; ADRs de modular monolith y de representación monetaria.
 
