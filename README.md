@@ -1351,7 +1351,7 @@ Repositorio público en GitHub; todo en planes gratuitos o en local. El único p
 | Desde la fase | Práctica y herramienta | Lista cuando |
 |---|---|---|
 | 0 | Ramas cortas y PR con plantilla y autorrevisión | Todo cambio entra por PR |
-| 0 | ESLint, Prettier y verificación de tipos | Un error detiene el CI |
+| 0 | Oxlint, Prettier y verificación de tipos | Un error detiene el CI |
 | 0 | GitHub Actions: lint, tipos, tests y build | `main` exige los checks en verde |
 | 0 | Secret scanning con push protection | Está activo **antes** de tener claves |
 | 1 | SonarQube Cloud y SonarQube for IDE | El quality gate se revisa en cada PR |
