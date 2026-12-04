@@ -1,0 +1,18 @@
+title = "financial-transaction-platform"
+
+[extend]
+useDefault = true
+
+# La regla de Stripe por defecto filtra por entropía y deja pasar claves poco
+# aleatorias. Aquí basta con el formato.
+[[rules]]
+id = "stripe-secret-key-format"
+description = "Clave secreta o restringida de Stripe"
+regex = '''(?:sk|rk)_(?:test|live)_[A-Za-z0-9]{16,}'''
+keywords = ["sk_test_", "sk_live_", "rk_test_", "rk_live_"]
+
+[[rules]]
+id = "stripe-webhook-secret"
+description = "Secreto de firma de webhooks de Stripe"
+regex = '''whsec_[A-Za-z0-9]{24,}'''
+keywords = ["whsec_"]

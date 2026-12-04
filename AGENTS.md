@@ -31,4 +31,6 @@ In this project, `src/main.ts` creates the app and listens on `PORT` (3000 by de
 
 Quality checks are `npm run lint` (type-aware Oxlint, warnings fail), `npm run format:check` (`npm run format` fixes it) and `npm run typecheck`. When you add a module, follow the commented example in `.oxlintrc.json` so other modules can only import its `index.ts`.
 
+Secrets are scanned with gitleaks (a local binary, or Docker) by a pre-commit hook that `npm install` sets up, and again in CI (`npm run secrets:staged`, `npm run secrets:history`; rules in `.gitleaks.toml`). Don't bypass the hook with `--no-verify`.
+
 When a task says how to test, follow it. When it says nothing, cover the behaviour you change with focused tests rather than adding broad e2e suites.
