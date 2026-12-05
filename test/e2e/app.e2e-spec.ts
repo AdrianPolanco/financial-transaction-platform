@@ -1,7 +1,9 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node';
 import request from 'supertest';
-import { AppModule } from './../src/app.module.js';
+
+import { configureApp } from '../../src/configure.app.js';
+import { AppModule } from '../../src/app.module.js';
 
 describe('AppController (e2e)', () => {
   let app: NestNodeApplication;
@@ -14,12 +16,13 @@ describe('AppController (e2e)', () => {
     app = moduleFixture.createNestApplication<NestNodeApplication>(
       new NodeAdapter(),
     );
+    configureApp(app);
     await app.init();
   });
 
   it('/ (GET)', () => {
     return request(app.getHttpServer())
-      .get('/')
+      .get('/api/v1')
       .expect(200)
       .expect('Hello World!');
   });
