@@ -4,9 +4,15 @@ import { AppService } from './app.service.js';
 import { CommonModule } from './common/index.js';
 import { ConfigurationModule } from './configuration/configuration.module.js';
 import { HealthModule } from './health/health.module.js';
+import { SharedKernelModule } from './shared-kernel/shared-kernel.module.js';
 
 @Module({
-  imports: [CommonModule, ConfigurationModule, HealthModule],
+  imports: [
+    CommonModule,
+    ConfigurationModule,
+    HealthModule,
+    SharedKernelModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
