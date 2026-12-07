@@ -1,11 +1,18 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { CommonModule } from './common/index.js';
 import { ConfigurationModule } from './configuration/configuration.module.js';
 import { HealthModule } from './health/health.module.js';
+import { SharedKernelModule } from './shared-kernel/shared-kernel.module.js';
 
 @Module({
-  imports: [ConfigurationModule, HealthModule],
+  imports: [
+    CommonModule,
+    ConfigurationModule,
+    HealthModule,
+    SharedKernelModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

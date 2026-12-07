@@ -2,7 +2,7 @@
 
 - **Estado:** Aceptado
 - **Fecha:** 2026-12-07
-- **Fase:** 0 (F0.3)
+- **Fase:** 1 (F1.1)
 - **Evidencia:** El proyecto completo
 
 ## Contexto
