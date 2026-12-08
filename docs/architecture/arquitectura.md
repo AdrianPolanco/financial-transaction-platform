@@ -398,6 +398,7 @@ Es una **propuesta de partida**. La definición final sale de la migración de c
 | `status` | `text` | `CHECK` con la lista final de estados (sección 11.2). |
 | `amount_minor` | `bigint` | `CHECK (amount_minor > 0)`. Monto autorizado. |
 | `currency` | `char(3)` | |
+| `exponent` | `int` | `CHECK (exponent >= 0)`|
 | `captured_minor` | `bigint` | Default 0. Desnormalizado; se actualiza en la misma transacción que la captura. |
 | `refunded_minor` | `bigint` | Default 0. Desnormalizado; lo verifica la reconciliación. |
 | `provider` | `text` | Por ejemplo `stripe`. |
@@ -570,6 +571,7 @@ Inmutable.
 | `side` | `text` | `DEBIT` o `CREDIT`. |
 | `amount_minor` | `bigint` | `CHECK (amount_minor > 0)`. |
 | `currency` | `char(3)` | Debe coincidir con la moneda de la cuenta. |
+| `exponent` | `int` ||
 
 Índices `(entry_id)` y `(account_id, id)` (este último para estados de cuenta).
 
@@ -587,6 +589,7 @@ Dos garantías que **no** se expresan con un `CHECK` de fila:
 | `client_id` | `uuid` FK → `api_clients` | |
 | `amount_minor` | `bigint` | `CHECK (amount_minor > 0)`. |
 | `currency` | `char(3)` | |
+| `exponent` | `int` | `CHECK (exponent >= 0)`|
 | `status` | `text` | `REQUESTED`, `PROCESSING`, `SUCCEEDED`, `FAILED`, `UNKNOWN`. |
 | `provider_refund_id` | `text` NULL | |
 | `reason` | `text` NULL | |
@@ -630,6 +633,8 @@ Dos garantías que **no** se expresan con un `CHECK` de fila:
 | `currency` | `char(3)` | |
 | `status` | `text` | `ACTIVE`, `FROZEN`, `CLOSED`. |
 | `balance_minor` | `bigint` | Solo si el balance se materializa (ADR de la fase 10). `CHECK (balance_minor >= 0)`. |
+
+| `exponent` | `int` | `CHECK (exponent >= 0)`|
 | `ledger_account_id` | `uuid` FK → `ledger_accounts` | |
 | `version` | `integer` | Default 0. |
 | `created_at` | `timestamptz` | |
@@ -638,12 +643,14 @@ Si el balance se deriva del ledger, `balance_minor` no existe.
 
 #### `transfers` (fase 10)
 
+
 | Columna | Tipo | Notas |
 |---|---|---|
 | `id` | `uuid` PK | |
 | `from_account_id`, `to_account_id` | `uuid` FK → `accounts` | `CHECK (from_account_id <> to_account_id)`. |
 | `amount_minor` | `bigint` | `CHECK (amount_minor > 0)`. |
 | `currency` | `char(3)` | Debe coincidir con la de ambas cuentas. |
+| `exponent` | `int` | `CHECK (exponent >= 0)`|
 | `status` | `text` | `COMPLETED`, `REVERSED`. La transferencia es atómica, así que no hay estado intermedio. |
 | `created_by` | `uuid` FK → `api_clients` | |
 | `ledger_entry_id` | `uuid` FK → `ledger_entries` | |
