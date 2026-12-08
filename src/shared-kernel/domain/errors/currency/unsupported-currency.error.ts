@@ -1,4 +1,4 @@
-import { BusinessRuleError } from '../../../common/index.js';
+import { BusinessRuleError } from '../../../../common/index.js';
 
 export class UnsupportedCurrencyError extends BusinessRuleError {
   constructor(code: string) {

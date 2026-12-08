@@ -1,4 +1,4 @@
-import { ValidationError } from '../../../common/index.js';
+import { ValidationError } from '../../../../common/index.js';
 
 export class InvalidDecimalStringError extends ValidationError {
   constructor(text: string) {

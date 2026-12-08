@@ -1,6 +1,6 @@
 import type { AppError, Result } from '../../../src/common/index.js';
-import { Currency } from '../../../src/shared-kernel/value-objects/currency.js';
-import { Money } from '../../../src/shared-kernel/value-objects/money.js';
+import { Currency } from '../../../src/shared-kernel/domain/value-objects/currency.js';
+import { Money } from '../../../src/shared-kernel/domain/value-objects/money.js';
 
 export const USD = 'USD';
 export const DOP = 'DOP';

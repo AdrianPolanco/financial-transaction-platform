@@ -1,7 +1,7 @@
-import { err, ok, Result } from '../../common/index.js';
 import { UnsupportedCurrencyError } from '../errors/currency/unsupported-currency.error.js';
 import { InvalidCurrencyExponentError } from '../errors/currency/invalid-currency-exponent.error.js';
-import { Comparable } from '../../common/utils/comparable.interface.js';
+import { Comparable } from '../../../common/utils/comparable.interface.js';
+import { Result, err, ok } from '../../../common/index.js';
 
 export const EXPONENTS: Record<string, number> = {
   DOP: 2,
