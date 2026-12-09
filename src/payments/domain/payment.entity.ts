@@ -4,7 +4,7 @@ import { Money } from '../../shared-kernel/domain/value-objects/money.js';
 import { decideTransition } from './constants/transitions.constant.js';
 import { PaymentInFutureError } from './errors/payment-in-future.error.js';
 import { PaymentUpdatedBeforeCreationError } from './errors/payment-updated-before-creation.error.js';
-import { TransitionResult } from './types/payment-events.type.js';
+import { PaymentEvent, TransitionResult } from './types/payment-events.type.js';
 import { PaymentFailureCode } from './types/payment-failure-code.type.js';
 import { PaymentId } from './types/payment-id.type.js';
 import { PaymentProvider } from './types/payment-provider.type.js';
@@ -102,16 +102,9 @@ export class Payment {
     );
   }
 
-  capture() {
+  apply(event: PaymentEvent) {
     const tried_at = new Date();
-    const result = decideTransition(this.status_value, 'CAPTURE_SUCCEEDED');
-
-    return this.applyIfValid(result, tried_at);
-  }
-
-  cancel() {
-    const tried_at = new Date();
-    const result = decideTransition(this.status_value, 'CANCEL_SUCCEEDED');
+    const result = decideTransition(this.status_value, event);
 
     return this.applyIfValid(result, tried_at);
   }
