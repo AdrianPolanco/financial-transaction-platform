@@ -1,7 +1,9 @@
 import { z } from 'zod';
-import * as schemas from './schemas/index.js';
+import { appSchema, providerSchema, NodeEnv } from './schemas/index.js';
+import { PAYMENT_PROVIDER } from '../../payments/domain/types/payment-provider.type.js';
 
-type Schemas = typeof schemas;
+// Lista explícita: el barrel también exporta constantes que no son esquemas.
+const schemas = [appSchema, providerSchema] as const;
 
 // Convierte  A | B | C  en  A & B & C
 type UnionToIntersection<U> = (
@@ -11,7 +13,7 @@ type UnionToIntersection<U> = (
   : never;
 
 type EnvShape =
-  UnionToIntersection<Schemas[keyof Schemas]> extends infer S extends
+  UnionToIntersection<(typeof schemas)[number]> extends infer S extends
     z.ZodRawShape
     ? S
     : never;
@@ -19,7 +21,18 @@ type EnvShape =
 export type Env = z.infer<z.ZodObject<EnvShape>>;
 
 export function getValidationSchemas() {
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  const shape = Object.assign({}, ...Object.values(schemas)) as EnvShape;
-  return z.object(shape);
+  const shape: EnvShape = Object.assign({}, ...schemas);
+  return z
+    .object(shape)
+    .refine(
+      (env) =>
+        !(
+          env.NODE_ENV === NodeEnv.PROD &&
+          env.PROVIDER === PAYMENT_PROVIDER.FAKE
+        ),
+      {
+        path: ['PROVIDER'],
+        error: "PROVIDER 'fake' is not allowed when NODE_ENV is 'prod'.",
+      },
+    );
 }

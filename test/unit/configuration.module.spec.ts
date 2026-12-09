@@ -3,6 +3,7 @@ import { Test } from '@nestjs/testing';
 import type { Env } from '../../src/configuration/validation/getValidationSchemas.helper.js';
 
 const VALID_NODE_ENV = 'prod';
+const VALID_PROVIDER = 'stripe';
 const VALID_PORT = '4000';
 
 // `ConfigModule.forRoot` valida al evaluarse el archivo del módulo, así que
@@ -19,6 +20,7 @@ describe('ConfigurationModule', () => {
     vi.resetModules();
     vi.stubEnv('NODE_ENV', VALID_NODE_ENV);
     vi.stubEnv('PORT', VALID_PORT);
+    vi.stubEnv('PROVIDER', VALID_PROVIDER);
   });
 
   afterEach(() => {
@@ -49,5 +51,25 @@ describe('ConfigurationModule', () => {
     await expect(compileConfigurationModule()).rejects.toThrow(
       'The PORT variable must be 1024 or greater.',
     );
+  });
+
+  it('compile_FakeProviderInProd_Rejects', async () => {
+    vi.stubEnv('PROVIDER', 'fake');
+
+    await expect(compileConfigurationModule()).rejects.toThrow(
+      'is not allowed when NODE_ENV is',
+    );
+  });
+
+  it('compile_FakeProviderInDev_ExposesProvider', async () => {
+    vi.stubEnv('NODE_ENV', 'dev');
+    vi.stubEnv('PROVIDER', 'fake');
+
+    const moduleRef = await compileConfigurationModule();
+    const config = moduleRef.get<ConfigService<Env, true>>(ConfigService);
+
+    expect(config.get('PROVIDER', { infer: true })).toBe('fake');
+
+    await moduleRef.close();
   });
 });
