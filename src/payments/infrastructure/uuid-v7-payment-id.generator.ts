@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { v7 as uuidv7 } from 'uuid';
-import { IdGenerator } from '../application/id-generator.port.js';
+import { IdGenerator } from '../application/ports/id-generator.port.js';
 import { PaymentId } from '../domain/types/payment-id.type.js';
 
 /**
