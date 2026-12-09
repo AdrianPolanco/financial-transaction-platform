@@ -1,4 +1,4 @@
-import { BusinessRuleError } from '../../../common/index.js';
+import { BusinessRuleError } from '../../../../common/index.js';
 import { Money } from '../../value-objects/money.js';
 
 export class CurrencyMismatchError extends BusinessRuleError {

@@ -1,9 +1,9 @@
 import { ErrorKind } from '../../../src/common/index.js';
-import { CurrencyMismatchError } from '../../../src/shared-kernel/errors/money/currency-mismatch.error.js';
-import { InsufficientAmountError } from '../../../src/shared-kernel/errors/money/insufficient-amount.error.js';
-import { InvalidDecimalStringError } from '../../../src/shared-kernel/errors/money/invalid-decimal-string.error.js';
-import { NegativeAmountError } from '../../../src/shared-kernel/errors/money/negative-amount.error.js';
-import { Money } from '../../../src/shared-kernel/value-objects/money.js';
+import { CurrencyMismatchError } from '../../../src/shared-kernel/domain/errors/money/currency-mismatch.error.js';
+import { InsufficientAmountError } from '../../../src/shared-kernel/domain/errors/money/insufficient-amount.error.js';
+import { InvalidDecimalStringError } from '../../../src/shared-kernel/domain/errors/money/invalid-decimal-string.error.js';
+import { NegativeAmountMinorError } from '../../../src/shared-kernel/domain/errors/money/negative-amount.error.js';
+import { Money } from '../../../src/shared-kernel/domain/value-objects/money.js';
 import {
   DOP,
   USD,
@@ -26,7 +26,7 @@ describe('Money.of', () => {
     (amount) => {
       const money = valueOf(Money.of(amount, currencyOf(USD)));
 
-      expect(money.amount).toBe(amount);
+      expect(money.amount_minor).toBe(amount);
       expect(money.currency.code).toBe(USD);
     },
   );
@@ -36,7 +36,7 @@ describe('Money.of', () => {
     (amount) => {
       const error = errorOf(Money.of(amount, currencyOf(USD)));
 
-      expect(error).toBeInstanceOf(NegativeAmountError);
+      expect(error).toBeInstanceOf(NegativeAmountMinorError);
       expect(error.code).toBe(NEGATIVE_AMOUNT_CODE);
       expect(error.kind).toBe(ErrorKind.BusinessRule);
     },
@@ -47,7 +47,7 @@ describe('Money.add', () => {
   it('add_SameCurrency_SumsTheAmounts', () => {
     const sum = valueOf(usd(1050n).add(usd(5n)));
 
-    expect(sum.amount).toBe(1055n);
+    expect(sum.amount_minor).toBe(1055n);
     expect(sum.currency.code).toBe(USD);
   });
 
@@ -77,7 +77,7 @@ describe('Money.add', () => {
   it('add_BeyondMaxSafeInteger_KeepsEveryDigit', () => {
     const sum = valueOf(usd(BEYOND_MAX_SAFE_INTEGER).add(usd(1n)));
 
-    expect(sum.amount).toBe(BEYOND_MAX_SAFE_INTEGER + 1n);
+    expect(sum.amount_minor).toBe(BEYOND_MAX_SAFE_INTEGER + 1n);
   });
 
   it('add_Result_DoesNotMutateTheOperands', () => {
@@ -87,8 +87,8 @@ describe('Money.add', () => {
     const sum = valueOf(first.add(second));
 
     expect(sum).not.toBe(first);
-    expect(first.amount).toBe(100n);
-    expect(second.amount).toBe(50n);
+    expect(first.amount_minor).toBe(100n);
+    expect(second.amount_minor).toBe(50n);
   });
 
   it('add_DifferentCurrencies_ReturnsCurrencyMismatchError', () => {
@@ -112,7 +112,7 @@ describe('Money.subtract', () => {
   it('subtract_SameCurrency_SubtractsTheAmounts', () => {
     const difference = valueOf(usd(1050n).subtract(usd(50n)));
 
-    expect(difference.amount).toBe(1000n);
+    expect(difference.amount_minor).toBe(1000n);
     expect(difference.currency.code).toBe(USD);
   });
 
@@ -163,8 +163,8 @@ describe('Money.subtract', () => {
 
     valueOf(balance.subtract(charge));
 
-    expect(balance.amount).toBe(1000n);
-    expect(charge.amount).toBe(400n);
+    expect(balance.amount_minor).toBe(1000n);
+    expect(charge.amount_minor).toBe(400n);
   });
 
   it('subtract_AfterAdd_RestoresTheOriginal', () => {
@@ -230,7 +230,7 @@ describe('Money.fromDecimalString', () => {
   ])('fromDecimalString_Text%s_ScalesTo%sMinorUnits', (text, expected) => {
     const money = valueOf(Money.fromDecimalString(text, currency));
 
-    expect(money.amount).toBe(expected);
+    expect(money.amount_minor).toBe(expected);
     expect(money.currency.equals(currency)).toBe(true);
   });
 
@@ -257,7 +257,7 @@ describe('Money.fromDecimalString', () => {
     (text) => {
       const error = errorOf(Money.fromDecimalString(text, currency));
 
-      expect(error).toBeInstanceOf(NegativeAmountError);
+      expect(error).toBeInstanceOf(NegativeAmountMinorError);
       expect(error.code).toBe(NEGATIVE_AMOUNT_CODE);
     },
   );

@@ -1,7 +1,7 @@
 import { ErrorKind } from '../../../src/common/index.js';
-import { InvalidCurrencyExponentError } from '../../../src/shared-kernel/errors/currency/invalid-currency-exponent.error.js';
-import { UnsupportedCurrencyError } from '../../../src/shared-kernel/errors/currency/unsupported-currency.error.js';
-import { Currency } from '../../../src/shared-kernel/value-objects/currency.js';
+import { InvalidCurrencyExponentError } from '../../../src/shared-kernel/domain/errors/currency/invalid-currency-exponent.error.js';
+import { UnsupportedCurrencyError } from '../../../src/shared-kernel/domain/errors/currency/unsupported-currency.error.js';
+import { Currency } from '../../../src/shared-kernel/domain/value-objects/currency.js';
 import {
   DEFAULT_EXPONENT,
   DOP,

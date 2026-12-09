@@ -5,6 +5,7 @@ import { CommonModule } from './common/index.js';
 import { ConfigurationModule } from './configuration/configuration.module.js';
 import { HealthModule } from './health/health.module.js';
 import { SharedKernelModule } from './shared-kernel/shared-kernel.module.js';
+import { PaymentsModule } from './payments/payments.module.js';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { SharedKernelModule } from './shared-kernel/shared-kernel.module.js';
     ConfigurationModule,
     HealthModule,
     SharedKernelModule,
+    PaymentsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
