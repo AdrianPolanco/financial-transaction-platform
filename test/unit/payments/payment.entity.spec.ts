@@ -3,14 +3,14 @@ import { PaymentId } from '../../../src/payments/domain/types/payment-id.type.js
 import { UuidV7PaymentIdGenerator } from '../../../src/payments/infrastructure/uuid-v7-payment-id.generator.js';
 import { errorOf, usd, valueOf } from '../shared-kernel/money.fixtures.js';
 
-const PROVIDER = 'fake';
-const CREATED_AT = new Date('2026-01-01T00:00:00.000Z');
-const UPDATED_AT = new Date('2026-01-02T00:00:00.000Z');
+export const PROVIDER = 'fake';
+export const CREATED_AT = new Date('2026-01-01T00:00:00.000Z');
+export const UPDATED_AT = new Date('2026-01-02T00:00:00.000Z');
 const ONE_DAY_MS = 86_400_000;
 const FUTURE_CODE = 'PAYMENT_IN_FUTURE';
 const UPDATED_BEFORE_CODE = 'PAYMENT_UPDATED_BEFORE_CREATION';
 
-function newId(): PaymentId {
+export function newId(): PaymentId {
   return new UuidV7PaymentIdGenerator().next();
 }
 
