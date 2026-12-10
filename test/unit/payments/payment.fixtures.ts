@@ -1,7 +1,7 @@
 import { Payment } from '../../../src/payments/domain/payment.entity.js';
 import { PaymentId } from '../../../src/payments/domain/types/payment-id.type.js';
 import { PaymentStatus } from '../../../src/payments/domain/types/payment-status.type.js';
-import { UuidV7PaymentIdGenerator } from '../../../src/payments/infrastructure/uuid-v7-payment-id.generator.js';
+import { UuidV7IdGenerator } from '../../../src/shared-kernel/infrastructure/adapters/uuid-v7-id-generator.adapter.js';
 import { usd, valueOf } from '../shared-kernel/money.fixtures.js';
 
 export const PROVIDER = 'fake';
@@ -11,7 +11,7 @@ export const ONE_DAY_MS = 86_400_000;
 export const AMOUNT_MINOR = 1050n;
 
 export function newId(): PaymentId {
-  return new UuidV7PaymentIdGenerator().next();
+  return new UuidV7IdGenerator<PaymentId>().next();
 }
 
 /** Resultado de `Payment.of` con valores por defecto; permite variar estado y fechas. */
