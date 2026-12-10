@@ -35,7 +35,7 @@ export type CreatePaymentData = { providerRef: string };
 export type CaptureData = { providerRef: string };
 export type CancelData = { providerRef: string };
 export type RetrieveData = {
-  providerRef: string;
+  providerRef?: string;
   providerStatus?: 'AUTHORIZED' | 'CAPTURED' | 'CANCELLED' | 'FAILED';
 };
 
