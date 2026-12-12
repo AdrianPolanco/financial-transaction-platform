@@ -14,7 +14,10 @@ export class Currency implements Comparable<Currency> {
     readonly exponent: number,
   ) {}
 
-  static readonly ALLOWED_CURRENCIES = new Set(['USD', 'DOP']);
+  static readonly ALLOWED_CURRENCIES: ReadonlySet<string> = new Set([
+    'USD',
+    'DOP',
+  ]);
 
   static of(
     code: string,
