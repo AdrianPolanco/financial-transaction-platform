@@ -13,6 +13,7 @@ export function paymentIn(status: PaymentStatus) {
       status,
       CREATED_AT,
       UPDATED_AT,
+      0,
     ),
   );
 }

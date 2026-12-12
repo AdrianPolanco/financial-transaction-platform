@@ -1,3 +1,4 @@
+import { INITIAL_PAYMENT_VERSION } from '../../../src/payments/domain/constants/payment-version.constant.js';
 import { Payment } from '../../../src/payments/domain/payment.entity.js';
 import { PaymentId } from '../../../src/payments/domain/types/payment-id.type.js';
 import { PaymentStatus } from '../../../src/payments/domain/types/payment-status.type.js';
@@ -19,6 +20,7 @@ export function rebuildPayment(
   status: PaymentStatus,
   createdAt: Date = CREATED_AT,
   updatedAt: Date = UPDATED_AT,
+  version: number = INITIAL_PAYMENT_VERSION,
 ) {
   return Payment.of(
     newId(),
@@ -27,6 +29,7 @@ export function rebuildPayment(
     status,
     createdAt,
     updatedAt,
+    version,
   );
 }
 
