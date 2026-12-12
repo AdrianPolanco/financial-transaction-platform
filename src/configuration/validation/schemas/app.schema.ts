@@ -11,3 +11,9 @@ export const appSchema = {
 };
 
 export type AppEnv = z.infer<z.ZodObject<typeof appSchema>>;
+
+export const NodeEnv = {
+  PROD: 'prod',
+  DEV: 'dev',
+  TEST: 'test',
+} as const;

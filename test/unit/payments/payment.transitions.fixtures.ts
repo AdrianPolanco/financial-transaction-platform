@@ -3,7 +3,6 @@ import { PaymentStatus } from '../../../src/payments/domain/types/payment-status
 import { moneyOf, valueOf } from '../shared-kernel/money.fixtures.js';
 import { CREATED_AT, PROVIDER, UPDATED_AT, newId } from './payment.fixtures.js';
 
-
 /** Reconstruye un pago que ya está en `status`, sin pasar por las transiciones. */
 export function paymentIn(status: PaymentStatus) {
   return valueOf(

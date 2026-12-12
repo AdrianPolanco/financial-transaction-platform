@@ -6,5 +6,3 @@
 export interface IdGenerator<TId extends string = string> {
   next(): TId;
 }
-
-export const PAYMENT_ID_GENERATOR = Symbol('PAYMENT_ID_GENERATOR');

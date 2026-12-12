@@ -1,12 +1,12 @@
-import { UuidV7PaymentIdGenerator } from '../../../src/payments/infrastructure/uuid-v7-payment-id.generator.js';
+import { UuidV7IdGenerator } from '../../../src/shared-kernel/infrastructure/adapters/uuid-v7-id-generator.adapter.js';
 
 const UUID_V7_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const GENERATED_IDS = 1000;
 const TIMESTAMP_HEX_LENGTH = 12;
 
-describe('UuidV7PaymentIdGenerator', () => {
-  const generator = new UuidV7PaymentIdGenerator();
+describe('UuidV7IdGenerator', () => {
+  const generator = new UuidV7IdGenerator();
 
   it('next_Called_ReturnsAUuidV7', () => {
     expect(generator.next()).toMatch(UUID_V7_PATTERN);
