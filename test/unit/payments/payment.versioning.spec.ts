@@ -33,7 +33,7 @@ const fullPayment = () =>
 describe('Payment version', () => {
   it('create_NewPayment_StartsAtInitialVersion', () => {
     const payment = valueOf(
-      Payment.create(newId(), usd(AMOUNT_MINOR), PROVIDER, CREATED_AT),
+      Payment.create(newId(), usd(AMOUNT_MINOR), PROVIDER),
     );
 
     expect(payment.version).toBe(INITIAL_PAYMENT_VERSION);
@@ -82,7 +82,7 @@ describe('Payment copies', () => {
 
   it('clone_ThenApplyOnCopy_DoesNotChangeOriginal', () => {
     const payment = valueOf(
-      Payment.create(newId(), usd(AMOUNT_MINOR), PROVIDER, CREATED_AT),
+      Payment.create(newId(), usd(AMOUNT_MINOR), PROVIDER),
     );
 
     const copy = payment.clone();

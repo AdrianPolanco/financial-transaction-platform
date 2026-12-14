@@ -1,5 +1,5 @@
 import { isAfterDate, isFutureDate } from '../../common/helpers/date.helper.js';
-import { err, ok } from '../../common/index.js';
+import { err, ok, Result } from '../../common/index.js';
 import { Clonable } from '../../common/utils/clonable.interface.js';
 import { Money } from '../../shared-kernel/domain/value-objects/money.js';
 import { INITIAL_PAYMENT_VERSION } from './constants/payment-version.constant.js';
@@ -17,7 +17,7 @@ import { PaymentTransitionEvent } from './types/payment-transition-event.type.js
 export class Payment implements Clonable<Payment> {
   private readonly created_at_value: Date;
   private updated_at_value: Date;
-  private readonly provider_payment_id_value: string | null;
+  private provider_payment_id_value: string | null;
   private readonly failure_code_value?: PaymentFailureCode | null;
   private readonly version_value: number;
 
@@ -75,13 +75,8 @@ export class Payment implements Clonable<Payment> {
     id: PaymentId,
     money: Money,
     provider: PaymentProvider,
-    created_at: Date,
-  ) {
-    if (isFutureDate(created_at)) {
-      return err(new PaymentInFutureError(created_at, new Date()));
-    }
-
-    return ok(new Payment(id, money, 'CREATION_PENDING', provider, created_at));
+  ): Result<Payment> {
+    return ok(new Payment(id, money, 'CREATION_PENDING', provider, new Date()));
   }
 
   public static of(
@@ -117,16 +112,20 @@ export class Payment implements Clonable<Payment> {
     );
   }
 
-  apply(event: PaymentEvent) {
+  apply(event: PaymentEvent, providerRef?: string) {
     const tried_at = new Date();
     const result = decideTransition(this.status_value, event);
 
-    return this.applyIfValid(result, tried_at);
+    return this.applyIfValid(result, tried_at, providerRef);
   }
 
-  private applyIfValid(result: TransitionResult, tried_at: Date) {
+  private applyIfValid(
+    result: TransitionResult,
+    tried_at: Date,
+    providerRef?: string,
+  ) {
     if (result.kind === 'APPLIED') {
-      return this.applied(result, tried_at);
+      return this.applied(result, tried_at, providerRef);
     }
 
     return this.notApplied(result, tried_at);
@@ -148,6 +147,7 @@ export class Payment implements Clonable<Payment> {
   private applied(
     result: TransitionResult,
     tried_at: Date,
+    providerRef?: string,
   ): PaymentTransitionEvent {
     const transition: PaymentTransitionEvent = {
       paymentId: this.id_value,
@@ -156,6 +156,10 @@ export class Payment implements Clonable<Payment> {
       result: result.kind,
       ...(result.kind === 'APPLIED' && { next: result.next }),
     };
+
+    if (transition.previous === 'CREATION_PENDING' && providerRef) {
+      this.provider_payment_id_value = providerRef;
+    }
 
     if (transition.next) {
       this.status_value = transition.next;

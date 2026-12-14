@@ -8,7 +8,6 @@ import {
 } from '../shared-kernel/money.fixtures.js';
 import {
   AMOUNT_MINOR,
-  CREATED_AT,
   newId,
   paymentIn,
   PROVIDER,
@@ -83,7 +82,7 @@ describe('Payment states', () => {
   it('Payment_Create_Returns_Payment_In_CreationPending_State', () => {
     const id = newId();
     const payment = valueOf(
-      Payment.create(id, moneyOf(AMOUNT_MINOR, 'USD'), PROVIDER, CREATED_AT),
+      Payment.create(id, moneyOf(AMOUNT_MINOR, 'USD'), PROVIDER),
     );
 
     expect(payment.id).toBe(id);

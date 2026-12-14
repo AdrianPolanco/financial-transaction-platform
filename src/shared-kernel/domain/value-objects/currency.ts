@@ -8,9 +8,16 @@ export const EXPONENTS: Record<string, number> = {
   USD: 2,
 };
 
+export const CURRENCY_IDS = {
+  DOP: 'DOP',
+  USD: 'USD',
+} as const;
+
+export type CurrencyId = (typeof CURRENCY_IDS)[keyof typeof CURRENCY_IDS];
+
 export class Currency implements Comparable<Currency> {
   private constructor(
-    readonly code: string,
+    readonly code: CurrencyId,
     readonly exponent: number,
   ) {}
 
@@ -20,15 +27,16 @@ export class Currency implements Comparable<Currency> {
   ]);
 
   static of(
-    code: string,
-    exponent: number,
+    code: CurrencyId,
   ): Result<Currency, UnsupportedCurrencyError | InvalidCurrencyExponentError> {
     if (!this.ALLOWED_CURRENCIES.has(code)) {
       return err(new UnsupportedCurrencyError(code));
     }
 
-    if (exponent != EXPONENTS[code]) {
-      return err(new InvalidCurrencyExponentError(exponent, code));
+    const exponent = EXPONENTS[code];
+
+    if (!exponent) {
+      return err(new InvalidCurrencyExponentError(code));
     }
 
     return ok(new Currency(code, exponent));

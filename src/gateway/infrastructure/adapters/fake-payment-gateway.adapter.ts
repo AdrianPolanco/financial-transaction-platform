@@ -21,7 +21,6 @@ import type { IdGenerator } from '../../../shared-kernel/application/ports/id-ge
 import { ProviderRefId } from '../../domain/provider-ref-id.type.js';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { PAYMENT_PROVIDER } from '../../../payments/domain/types/payment-provider.type.js';
-import { err } from '../../../common/index.js';
 
 type FakePayment = {
   providerRef: string;
@@ -32,6 +31,7 @@ type FakePayment = {
 
 @Injectable()
 export class FakePaymentGateway implements PaymentGateway {
+  readonly providerCode = 'fake';
   private readonly payments: Map<string, FakePayment>;
 
   constructor(

@@ -99,6 +99,10 @@ export class Money implements Comparable<Money> {
       `${sign}${integerPart}${fractionPart.padEnd(currency.exponent, '0')}`,
     );
 
+    if (minorUnits < 0n) {
+      return err(new NegativeAmountMinorError(minorUnits));
+    }
+
     return Money.of(minorUnits, currency);
   }
 

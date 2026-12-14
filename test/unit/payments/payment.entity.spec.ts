@@ -18,22 +18,13 @@ const inTheFuture = () => new Date(Date.now() + ONE_DAY_MS);
 describe('Payment.create', () => {
   it('create_PastDate_ReturnsPendingPayment', () => {
     const payment = valueOf(
-      Payment.create(newId(), usd(AMOUNT_MINOR), PROVIDER, CREATED_AT),
+      Payment.create(newId(), usd(AMOUNT_MINOR), PROVIDER),
     );
 
     expect(payment.status).toBe('CREATION_PENDING');
-    expect(payment.created_at).toStrictEqual(CREATED_AT);
-    expect(payment.updated_at).toStrictEqual(CREATED_AT);
+    expect(payment.created_at).toStrictEqual(payment.updated_at);
     expect(payment.provider_payment_id).toBeNull();
     expect(payment.failure_code).toBeNull();
-  });
-
-  it('create_FutureDate_ReturnsPaymentInFutureError', () => {
-    const error = errorOf(
-      Payment.create(newId(), usd(AMOUNT_MINOR), PROVIDER, inTheFuture()),
-    );
-
-    expect(error.code).toBe(FUTURE_CODE);
   });
 });
 
