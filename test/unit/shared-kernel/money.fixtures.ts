@@ -1,5 +1,8 @@
 import type { AppError, Result } from '../../../src/common/index.js';
-import { Currency } from '../../../src/shared-kernel/domain/value-objects/currency.js';
+import {
+  Currency,
+  CurrencyId,
+} from '../../../src/shared-kernel/domain/value-objects/currency.js';
 import { Money } from '../../../src/shared-kernel/domain/value-objects/money.js';
 
 export const USD = 'USD';
@@ -24,11 +27,11 @@ export function errorOf<T, E extends AppError>(result: Result<T, E>): E {
   return result.error;
 }
 
-export function currencyOf(code: string): Currency {
-  return valueOf(Currency.of(code, DEFAULT_EXPONENT));
+export function currencyOf(code: CurrencyId): Currency {
+  return valueOf(Currency.of(code));
 }
 
-export function moneyOf(amount: bigint, code: string): Money {
+export function moneyOf(amount: bigint, code: CurrencyId): Money {
   return valueOf(Money.of(amount, currencyOf(code)));
 }
 

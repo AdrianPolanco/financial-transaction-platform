@@ -1,6 +1,8 @@
+import { PaymentProvider } from '../../../payments/domain/types/payment-provider.type.js';
 import { Money } from '../../../shared-kernel/domain/value-objects/money.js';
 
 export interface PaymentGateway {
+  readonly providerCode: PaymentProvider;
   create(
     req: CreatePaymentRequest,
     signal: AbortSignal,
