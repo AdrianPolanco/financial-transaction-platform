@@ -3,18 +3,22 @@ import { Money } from '../../../shared-kernel/domain/value-objects/money.js';
 
 export interface PaymentGateway {
   readonly providerCode: PaymentProvider;
+
   create(
     req: CreatePaymentRequest,
     signal: AbortSignal,
   ): Promise<GatewayResult<CreatePaymentData>>;
+
   capture(
     req: CaptureRequest,
     signal: AbortSignal,
   ): Promise<GatewayResult<CaptureData>>;
+
   cancel(
     req: CancelRequest,
     signal: AbortSignal,
   ): Promise<GatewayResult<CancelData>>;
+
   retrieve(
     req: RetrieveRequest,
     signal: AbortSignal,

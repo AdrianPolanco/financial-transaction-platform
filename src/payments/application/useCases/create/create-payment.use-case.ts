@@ -1,10 +1,8 @@
+import { parseMoney } from '../../../../common/helpers/money.helper.js';
 import { PaymentGateway } from '../../../../gateway/index.js';
 import { UseCase } from '../../../../shared-kernel/application/interfaces/use-case.interface.js';
 import { IdGenerator } from '../../../../shared-kernel/application/ports/id-generator.port.js';
-import {
-  Currency,
-  CurrencyId,
-} from '../../../../shared-kernel/domain/value-objects/currency.js';
+import { CurrencyId } from '../../../../shared-kernel/domain/value-objects/currency.js';
 import { Money } from '../../../../shared-kernel/domain/value-objects/money.js';
 import { Payment } from '../../../domain/payment.entity.js';
 import {
@@ -33,7 +31,7 @@ export type CreatePaymentReq = {
   currencyId: CurrencyId;
 };
 
-export class CreatePayment implements UseCase<
+export class CreatePaymentUseCase implements UseCase<
   CreatePaymentReq,
   CreatePaymentRes
 > {
@@ -53,19 +51,7 @@ export class CreatePayment implements UseCase<
   ) {}
 
   async execute(req: CreatePaymentReq): Promise<CreatePaymentRes> {
-    const currencyRes = Currency.of(req.currencyId);
-
-    if (currencyRes.isErr()) {
-      return {
-        outcome: 'VALIDATION_ERROR',
-        reason: currencyRes.error.message,
-        effect: 'INVALID',
-      };
-    }
-
-    const currency = currencyRes.value;
-
-    const moneyRes = Money.fromDecimalString(req.amount, currency);
+    const moneyRes = parseMoney(req.currencyId, req.amount);
 
     if (moneyRes.isErr()) {
       return {

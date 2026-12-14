@@ -3,7 +3,7 @@ import {
   PROVIDER_OUTCOME,
 } from '../../../src/configuration/validation/schemas/index.js';
 import { err } from '../../../src/common/index.js';
-import { CreatePayment } from '../../../src/payments/application/useCases/create/create-payment.use-case.js';
+import { CreatePaymentUseCase } from '../../../src/payments/application/useCases/create/create-payment.use-case.js';
 import { PaymentUpdateConflictError } from '../../../src/payments/domain/errors/payment-update-conflict.error.js';
 import { PaymentAlreadyExistsError } from '../../../src/payments/domain/errors/payment-existing.error.js';
 import { PaymentId } from '../../../src/payments/domain/types/payment-id.type.js';
@@ -28,7 +28,7 @@ function setup(creationOutcome: ProviderOutcome = PROVIDER_OUTCOME.SUCCESS) {
   const paymentId: PaymentId = newId();
   const repository = new InMemoryPaymentRepository();
   const gateway = gatewayWith({ creation: { outcome: creationOutcome } });
-  const useCase = new CreatePayment(
+  const useCase = new CreatePaymentUseCase(
     { next: () => paymentId },
     repository,
     gateway,
