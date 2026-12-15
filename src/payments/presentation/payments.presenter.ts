@@ -1,8 +1,5 @@
 import {
   type AppError,
-  BusinessRuleError,
-  ConflictError,
-  NotFoundError,
   type Result,
   UnexpectedError,
   ValidationError,
@@ -15,14 +12,12 @@ import {
   type PaymentUseCaseOutcome,
 } from '../application/useCases/outcomes.type.js';
 import type { PaymentOperationRes } from '../application/useCases/payment-operation.type.js';
+import { InvalidPaymentTransitionError } from '../domain/errors/invalid-payment-transition.error.js';
+import { PaymentNotFoundError } from '../domain/errors/payment-not-found.error.js';
+import { PaymentRejectedError } from '../domain/errors/payment-rejected.error.js';
 import type { Payment } from '../domain/payment.entity.js';
 
 const FALLBACK_REASON = 'The payment could not be processed.';
-
-export const PAYMENT_ERROR_CODE = {
-  Rejected: 'PAYMENT_REJECTED',
-  InvalidTransition: 'PAYMENT_INVALID_TRANSITION',
-} as const;
 
 export type PaymentView = {
   id: string;
@@ -69,16 +64,12 @@ function toError(
     case PAYMENT_USE_CASE_OUTCOME.VALIDATION_ERROR:
       return new ValidationError([], message);
     case PAYMENT_USE_CASE_OUTCOME.NOT_FOUND:
-      return new NotFoundError(message);
+      return new PaymentNotFoundError(reason);
     case PAYMENT_USE_CASE_OUTCOME.INVALID_TRANSITION:
-      return new ConflictError(message, {
-        code: PAYMENT_ERROR_CODE.InvalidTransition,
-      });
+      return new InvalidPaymentTransitionError(reason);
     case 'REJECTED':
-      return new BusinessRuleError(message, {
-        code: PAYMENT_ERROR_CODE.Rejected,
-      });
-    // Sin tipo propio en `ErrorKind` (503): el mapeo fino llega en F1.9.
+      return new PaymentRejectedError(reason);
+    // Sin `ErrorKind` propio (lo correcto sería 503): hoy sale como 500 genérico.
     case 'RETRYABLE_ERROR':
       return new UnexpectedError(message);
     default:

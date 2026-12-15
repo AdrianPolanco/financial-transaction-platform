@@ -22,6 +22,7 @@ import {
 } from '../../../src/common/http/problem-details.js';
 
 const INSTANCE = '/api/v1/payments/1';
+const REQUEST_ID = '0199aaaa-bbbb-7ccc-8ddd-eeeeeeeeeeee';
 
 describe('fromAppError', () => {
   it.each([
@@ -45,12 +46,13 @@ describe('fromAppError', () => {
       ErrorCode.Unexpected,
     ],
   ])('fromAppError_%o_MapsStatusAndCode', (error, status, code) => {
-    const problem = fromAppError(error, INSTANCE);
+    const problem = fromAppError(error, INSTANCE, REQUEST_ID);
 
     expect(problem).toMatchObject({
       status,
       code,
       instance: INSTANCE,
+      requestId: REQUEST_ID,
       type: `urn:problem-type:${error.kind}`,
     });
   });
@@ -66,7 +68,9 @@ describe('fromAppError', () => {
       code: 'IDEMPOTENCY_IN_PROGRESS',
     });
 
-    expect(fromAppError(error, INSTANCE).code).toBe('IDEMPOTENCY_IN_PROGRESS');
+    expect(fromAppError(error, INSTANCE, REQUEST_ID).code).toBe(
+      'IDEMPOTENCY_IN_PROGRESS',
+    );
   });
 
   it('fromAppError_ValidationError_IncludesFieldErrors', () => {
@@ -74,15 +78,15 @@ describe('fromAppError', () => {
       { pointer: '/amount', message: 'Too small' },
     ]);
 
-    expect(fromAppError(error, INSTANCE).errors).toEqual([
+    expect(fromAppError(error, INSTANCE, REQUEST_ID).errors).toEqual([
       { pointer: '/amount', message: 'Too small' },
     ]);
   });
 
   it('fromAppError_OtherKinds_OmitErrors', () => {
-    expect(fromAppError(new ConflictError('x'), INSTANCE)).not.toHaveProperty(
-      'errors',
-    );
+    expect(
+      fromAppError(new ConflictError('x'), INSTANCE, REQUEST_ID),
+    ).not.toHaveProperty('errors');
   });
 
   it('fromAppError_Unexpected_HidesMessageAndCause', () => {
@@ -90,7 +94,7 @@ describe('fromAppError', () => {
       cause: new Error('stack with internals'),
     });
 
-    const body = JSON.stringify(fromAppError(error, INSTANCE));
+    const body = JSON.stringify(fromAppError(error, INSTANCE, REQUEST_ID));
 
     expect(body).not.toContain('secret');
     expect(body).not.toContain('internals');
@@ -102,6 +106,7 @@ describe('fromHttpException', () => {
     const problem = fromHttpException(
       new NotFoundException('Cannot GET /x'),
       INSTANCE,
+      REQUEST_ID,
     );
 
     expect(problem).toEqual({
@@ -109,8 +114,10 @@ describe('fromHttpException', () => {
       title: 'Not Found',
       status: 404,
       detail: 'Cannot GET /x',
+      message: 'Cannot GET /x',
       instance: INSTANCE,
       code: 'HTTP_404',
+      requestId: REQUEST_ID,
     });
   });
 
@@ -118,6 +125,7 @@ describe('fromHttpException', () => {
     const problem = fromHttpException(
       new BadRequestException(['a is required', 'b is invalid']),
       INSTANCE,
+      REQUEST_ID,
     );
 
     expect(problem.detail).toBe('a is required; b is invalid');
@@ -127,6 +135,7 @@ describe('fromHttpException', () => {
     const problem = fromHttpException(
       new HttpException('db down at 10.0.0.5', HttpStatus.BAD_GATEWAY),
       INSTANCE,
+      REQUEST_ID,
     );
 
     expect(problem.detail).toBe('An unexpected error occurred.');

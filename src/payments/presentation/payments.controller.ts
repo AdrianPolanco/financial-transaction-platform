@@ -8,11 +8,12 @@ import {
   Post,
 } from '@nestjs/common';
 import { DEFAULT_API_VERSION } from '../../configure.app.js';
-import { NotFoundError, type Result, err, ok } from '../../common/index.js';
+import { type Result, err, ok } from '../../common/index.js';
 import { CancelPaymentUseCase } from '../application/useCases/cancel/cancel.use-case.js';
 import { CapturePaymentUseCase } from '../application/useCases/capture/capture.use-case.js';
 import { CreatePaymentUseCase } from '../application/useCases/create/create-payment.use-case.js';
 import { GetPaymentUseCase } from '../application/useCases/get/get-payment.use-case.js';
+import { PaymentNotFoundError } from '../domain/errors/payment-not-found.error.js';
 import type { PaymentId } from '../domain/types/payment-id.type.js';
 import {
   type CapturePaymentBody,
@@ -56,7 +57,7 @@ export class PaymentsController {
     const { payment } = await this.getPayment.execute({ paymentId });
     return payment
       ? ok(toPaymentView(payment))
-      : err(new NotFoundError(`Payment ${paymentId} was not found.`));
+      : err(new PaymentNotFoundError(`Payment ${paymentId} was not found.`));
   }
 
   @Post(`:${ID_PARAM}/capture`)

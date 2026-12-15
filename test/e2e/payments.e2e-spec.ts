@@ -23,6 +23,7 @@ const paymentSchema = z.object({
 });
 const problemSchema = z.object({
   code: z.string(),
+  requestId: z.string(),
   errors: z.array(z.object({ pointer: z.string() })).optional(),
 });
 
@@ -166,7 +167,8 @@ describe('Payments E2E tests', () => {
       ]) {
         expect(res.status).toBe(404);
         expect(res.headers['content-type']).toMatch(PROBLEM_JSON);
-        expect(res.body).toMatchObject({ code: 'NOT_FOUND' });
+        expect(res.body).toMatchObject({ code: 'PAYMENT_NOT_FOUND' });
+        expect(problemSchema.parse(res.body).requestId).toBeTruthy();
       }
     });
   });
