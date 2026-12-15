@@ -24,7 +24,7 @@ lo congelaría y no mediría nada).
 |---|---|---|
 | bucle síncrono 600 ms | ~90 ms (primera petición, en frío) | **~494 ms** |
 | `await` de 600 ms | ~54 ms | **~2.7 ms** |
-
+    
 ## 4. Estudiar (máximo 30 minutos)
 
 Node ejecuta el JavaScript en un solo hilo. El event loop atiende un callback
