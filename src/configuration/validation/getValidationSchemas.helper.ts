@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { appSchema, providerSchema, NodeEnv } from './schemas/index.js';
-import { PAYMENT_PROVIDER } from '../../payments/domain/types/payment-provider.type.js';
+import { PAYMENT_PROVIDER } from '../../shared-kernel/domain/types/payment-provider.type.js';
 
 // Lista explícita: el barrel también exporta constantes que no son esquemas.
 const schemas = [appSchema, providerSchema] as const;
