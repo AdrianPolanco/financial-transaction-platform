@@ -299,7 +299,7 @@ export class FakePaymentGateway implements PaymentGateway {
       return {
         kind: 'REJECTED',
         code: 'CAPTURED_IN_OTHER_CURRENCY',
-        message: `The intended capture was in ${amount.currency} while the authorized amount was in ${payment.authorizedAmount.currency}.`,
+        message: `The intended capture was in ${amount.currency.code} while the authorized amount was in ${payment.authorizedAmount.currency.code}.`,
       };
     }
 
