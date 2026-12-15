@@ -14,6 +14,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      # Vacío en PRs de forks y de Dependabot (GitHub no les da secretos).
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
     strategy:
       matrix:
         node-version: [24.x]
@@ -21,6 +25,9 @@ jobs:
     steps:
       - name: Checkout code into the runner
         uses: actions/checkout@v7
+        with:
+          # Sonar necesita el historial para saber qué líneas son nuevas.
+          fetch-depth: 0
 
       - name: Setup NodeJS
         uses: actions/setup-node@v7
@@ -42,8 +49,12 @@ jobs:
       - name: Run typecheck
         run: npm run typecheck
 
-      - name: Run tests
-        run: npm run test
+      - name: Run tests with coverage
+        run: npm run test:cov
+
+      - name: SonarQube Cloud analysis
+        if: env.SONAR_TOKEN != ''
+        uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6.0.0
 
       - name: Run E2E tests
         run: npm run test:e2e
