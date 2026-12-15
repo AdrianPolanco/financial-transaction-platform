@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common';
-import { GatewayModule } from '../gateway/gateway.module.js';
-import { PAYMENT_GATEWAY, type PaymentGateway } from '../gateway/index.js';
+import {
+  GatewayModule,
+  PAYMENT_GATEWAY,
+  type PaymentGateway,
+} from '../gateway/index.js';
 import { UuidV7IdGenerator } from '../shared-kernel/infrastructure/adapters/uuid-v7-id-generator.adapter.js';
 import { PAYMENT_ID_GENERATOR } from './application/ports/id-generator.port.js';
 import {

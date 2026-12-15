@@ -10,7 +10,7 @@ import {
 } from '../../../src/gateway/application/ports/payment-gateway.port.js';
 import { type ProviderRefId } from '../../../src/gateway/domain/provider-ref-id.type.js';
 import { FakePaymentGateway } from '../../../src/gateway/infrastructure/adapters/fake-payment-gateway.adapter.js';
-import { PAYMENT_PROVIDER } from '../../../src/payments/domain/types/payment-provider.type.js';
+import { PAYMENT_PROVIDER } from '../../../src/shared-kernel/domain/types/payment-provider.type.js';
 import { UuidV7IdGenerator } from '../../../src/shared-kernel/infrastructure/adapters/uuid-v7-id-generator.adapter.js';
 import { usd } from '../shared-kernel/money.fixtures.js';
 
