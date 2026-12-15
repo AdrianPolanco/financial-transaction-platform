@@ -1,4 +1,4 @@
-import { PaymentProvider } from '../../../payments/domain/types/payment-provider.type.js';
+import { PaymentProvider } from '../../../shared-kernel/domain/types/payment-provider.type.js';
 import { Money } from '../../../shared-kernel/domain/value-objects/money.js';
 
 export interface PaymentGateway {
