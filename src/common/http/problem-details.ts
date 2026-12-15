@@ -33,27 +33,35 @@ export interface ProblemDetails {
   readonly title: string;
   readonly status: number;
   readonly detail?: string;
+  /** Igual que `detail`, con el nombre estable que consumen los clientes. */
+  readonly message: string;
   readonly instance: string;
   readonly code: string;
+  /** Identifica la petición fallida: el mismo id queda en el log del servidor. */
+  readonly requestId: string;
   readonly errors?: readonly FieldIssue[];
 }
 
 export function fromAppError(
   error: AppError,
   instance: string,
+  requestId: string,
 ): ProblemDetails {
   const status = ERROR_STATUS[error.kind];
+  // Lo inesperado nunca expone su mensaje: puede contener detalles internos.
+  const detail =
+    error.kind === ErrorKind.Unexpected
+      ? UNEXPECTED_ERROR_MESSAGE
+      : error.message;
   const base = {
     type: `${PROBLEM_TYPE_PREFIX}${error.kind}`,
     title: ERROR_TITLE[error.kind],
     status,
-    // Lo inesperado nunca expone su mensaje: puede contener detalles internos.
-    detail:
-      error.kind === ErrorKind.Unexpected
-        ? UNEXPECTED_ERROR_MESSAGE
-        : error.message,
+    detail,
+    message: detail,
     instance,
     code: error.code,
+    requestId,
   };
   return error instanceof ValidationError
     ? { ...base, errors: error.issues }
@@ -64,6 +72,7 @@ export function fromAppError(
 export function fromHttpException(
   exception: HttpException,
   instance: string,
+  requestId: string,
 ): ProblemDetails {
   const status = exception.getStatus();
   const isServerError = status >= SERVER_ERROR_MIN_STATUS;
@@ -75,8 +84,10 @@ export function fromHttpException(
     title: httpStatusTitle(status),
     status,
     ...(detail === undefined ? {} : { detail }),
+    message: detail ?? httpStatusTitle(status),
     instance,
     code: `${HTTP_ERROR_CODE_PREFIX}${status}`,
+    requestId,
   };
 }
 
