@@ -2,7 +2,7 @@ import { z } from 'zod';
 import {
   PAYMENT_PROVIDER,
   PaymentProvider,
-} from '../../../payments/domain/types/payment-provider.type.js';
+} from '../../../shared-kernel/domain/types/payment-provider.type.js';
 import { NodeEnv, type AppEnv } from './app.schema.js';
 
 const FAKE_LATENCY_MIN_MS = 0;

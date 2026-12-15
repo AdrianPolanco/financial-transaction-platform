@@ -20,7 +20,7 @@ import { Money } from '../../../shared-kernel/domain/value-objects/money.js';
 import type { IdGenerator } from '../../../shared-kernel/application/ports/id-generator.port.js';
 import { ProviderRefId } from '../../domain/provider-ref-id.type.js';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { PAYMENT_PROVIDER } from '../../../payments/domain/types/payment-provider.type.js';
+import { PAYMENT_PROVIDER } from '../../../shared-kernel/domain/types/payment-provider.type.js';
 
 type FakePayment = {
   providerRef: string;

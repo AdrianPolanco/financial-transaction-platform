@@ -11,7 +11,7 @@ import {
   type Env,
   getValidationSchemas,
 } from '../configuration/validation/getValidationSchemas.helper.js';
-import { PAYMENT_PROVIDER } from '../payments/domain/types/payment-provider.type.js';
+import { PAYMENT_PROVIDER } from '../shared-kernel/domain/types/payment-provider.type.js';
 import { UuidV7IdGenerator } from '../shared-kernel/infrastructure/adapters/uuid-v7-id-generator.adapter.js';
 import { PROVIDER_REF_ID_GENERATOR } from './application/ports/id-generator.port.js';
 import { ProviderRefId } from './domain/provider-ref-id.type.js';

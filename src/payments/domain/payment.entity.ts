@@ -10,7 +10,7 @@ import { PaymentUpdatedBeforeCreationError } from './errors/payment-updated-befo
 import { PaymentEvent, TransitionResult } from './types/payment-events.type.js';
 import { PaymentFailureCode } from './types/payment-failure-code.type.js';
 import { PaymentId } from './types/payment-id.type.js';
-import { PaymentProvider } from './types/payment-provider.type.js';
+import { PaymentProvider } from '../../shared-kernel/domain/types/payment-provider.type.js';
 import { PaymentStatus } from './types/payment-status.type.js';
 import { PaymentTransitionEvent } from './types/payment-transition-event.type.js';
 
