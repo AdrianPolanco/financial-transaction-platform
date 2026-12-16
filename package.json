@@ -24,7 +24,9 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "prepare": "node scripts/install-git-hooks.mjs",
     "secrets:staged": "node scripts/secret-scan.mjs --staged",
-    "secrets:history": "node scripts/secret-scan.mjs --history"
+    "secrets:history": "node scripts/secret-scan.mjs --history",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:down": "docker compose down"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

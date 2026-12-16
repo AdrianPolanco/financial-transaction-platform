@@ -1,4 +1,5 @@
 import { err, ok, Result } from '../../../common/result/result.js';
+import { PaymentGateway } from '../../../gateway/index.js';
 import { PaymentRepository } from '../../application/ports/payment-repository.port.js';
 import { TransactionContext } from '../../application/ports/transaction-context.port.js';
 import { PaymentAlreadyExistsError } from '../../domain/errors/payment-existing.error.js';
