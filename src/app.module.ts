@@ -7,6 +7,7 @@ import { HealthModule } from './health/health.module.js';
 import { SharedKernelModule } from './shared-kernel/shared-kernel.module.js';
 import { PaymentsModule } from './payments/index.js';
 import { GatewayModule } from './gateway/index.js';
+import { DatabaseModule } from './database/index.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { GatewayModule } from './gateway/index.js';
     SharedKernelModule,
     PaymentsModule,
     GatewayModule,
+    DatabaseModule,
   ],
   controllers: [AppController],
   providers: [AppService],

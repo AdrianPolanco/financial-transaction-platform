@@ -5,6 +5,8 @@ import type { Env } from '../../src/configuration/validation/getValidationSchema
 const VALID_NODE_ENV = 'prod';
 const VALID_PROVIDER = 'stripe';
 const VALID_PORT = '4000';
+const VALID_DATABASE_URL =
+  'postgresql://ftp:ftp_dev_password@localhost:5432/ftp';
 
 // `ConfigModule.forRoot` valida al evaluarse el archivo del módulo, así que
 // cada test fija las variables ANTES de importarlo.
@@ -21,6 +23,7 @@ describe('ConfigurationModule', () => {
     vi.stubEnv('NODE_ENV', VALID_NODE_ENV);
     vi.stubEnv('PORT', VALID_PORT);
     vi.stubEnv('PROVIDER', VALID_PROVIDER);
+    vi.stubEnv('DATABASE_URL', VALID_DATABASE_URL);
   });
 
   afterEach(() => {

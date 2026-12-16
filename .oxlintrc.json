@@ -33,7 +33,7 @@
     // (en el código, `../payments/index.js`). `index.ts` exporta lo público,
     // incluido el `*Module`, para que `app.module.ts` también pase por él.
     //
-    // Módulos de negocio con regla: payments, gateway. NO la tienen `common`,
+    // Módulos de negocio con regla: payments, gateway, database. NO la tienen `common`,
     // `shared-kernel` ni `configuration`: son piezas transversales que cualquier
     // módulo importa por su ruta (y `shared-kernel` es donde va lo compartido).
     //
@@ -57,6 +57,10 @@
           {
             "group": ["**/gateway/**", "!**/gateway/index.js"],
             "message": "Importa gateway solo desde su index.ts."
+          },
+          {
+            "group": ["**/database/**", "!**/database/index.js"],
+            "message": "Importa database solo desde su index.ts."
           }
         ]
       }
@@ -74,6 +78,10 @@
               {
                 "group": ["**/gateway/**", "!**/gateway/index.js"],
                 "message": "Importa gateway solo desde su index.ts."
+              },
+              {
+                "group": ["**/database/**", "!**/database/index.js"],
+                "message": "Importa database solo desde su index.ts."
               }
             ]
           }
@@ -91,6 +99,31 @@
               {
                 "group": ["**/payments/**", "!**/payments/index.js"],
                 "message": "Importa payments solo desde su index.ts."
+              },
+              {
+                "group": ["**/database/**", "!**/database/index.js"],
+                "message": "Importa database solo desde su index.ts."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    // database importa libremente su interior; de payments y gateway, solo el index.
+    {
+      "files": ["src/database/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/payments/**", "!**/payments/index.js"],
+                "message": "Importa payments solo desde su index.ts."
+              },
+              {
+                "group": ["**/gateway/**", "!**/gateway/index.js"],
+                "message": "Importa gateway solo desde su index.ts."
               }
             ]
           }

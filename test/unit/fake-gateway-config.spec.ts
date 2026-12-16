@@ -4,7 +4,12 @@ import {
   PROVIDER_OUTCOME,
 } from '../../src/configuration/validation/schemas/index.js';
 
-const BASE_ENV = { NODE_ENV: 'dev', PORT: '3000', PROVIDER: 'fake' };
+const BASE_ENV = {
+  NODE_ENV: 'dev',
+  PORT: '3000',
+  PROVIDER: 'fake',
+  DATABASE_URL: 'postgresql://ftp:ftp_dev_password@localhost:5432/ftp',
+};
 
 function envWith(overrides: Record<string, string> = {}) {
   return getValidationSchemas().parse({ ...BASE_ENV, ...overrides });

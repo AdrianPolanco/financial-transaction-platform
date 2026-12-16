@@ -9,4 +9,5 @@ export function configureApp(app: INestApplication) {
     type: VersioningType.URI,
     defaultVersion: DEFAULT_API_VERSION,
   });
+  app.enableShutdownHooks();
 }

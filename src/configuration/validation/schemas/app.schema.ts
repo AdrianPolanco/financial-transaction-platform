@@ -17,3 +17,5 @@ export const NodeEnv = {
   DEV: 'dev',
   TEST: 'test',
 } as const;
+
+export const APPLICATION_NAME = 'financial-transaction-platform';

@@ -1,6 +1,7 @@
 import { getValidationSchemas } from '../../src/configuration/validation/getValidationSchemas.helper.js';
 import {
   appSchema,
+  databaseSchema,
   providerSchema,
   PROVIDER_OUTCOME,
   FAKE_PROVIDER_CREATION_LATENCY_IN_MS,
@@ -12,12 +13,20 @@ import {
   FAKE_PROVIDER_RETRIEVE_LATENCY_IN_MS,
 } from '../../src/configuration/validation/schemas/index.js';
 
-const validEnv = { NODE_ENV: 'dev', PORT: '3000', PROVIDER: 'fake' };
+const DATABASE_URL_VALUE =
+  'postgresql://ftp:ftp_dev_password@localhost:5432/ftp';
+
+const validEnv = {
+  NODE_ENV: 'dev',
+  PORT: '3000',
+  PROVIDER: 'fake',
+  DATABASE_URL: DATABASE_URL_VALUE,
+};
 
 describe('getValidationSchemas', () => {
   it('getValidationSchemas_BarrelExports_IncludesEveryKey', () => {
-    const expectedKeys = [appSchema, providerSchema].flatMap((shape) =>
-      Object.keys(shape),
+    const expectedKeys = [appSchema, providerSchema, databaseSchema].flatMap(
+      (shape) => Object.keys(shape),
     );
 
     const keys = Object.keys(getValidationSchemas().shape);
@@ -32,6 +41,11 @@ describe('getValidationSchemas', () => {
       NODE_ENV: 'dev',
       PORT: 3000,
       PROVIDER: 'fake',
+      DATABASE_URL: DATABASE_URL_VALUE,
+      DATABASE_CONNECTION_TIMEOUT_IN_MS: 10000,
+      DATABASE_IDLE_TIMEOUT_IN_MS: 10000,
+      DATABASE_MAX_CONCURRENT_CONNECTIONS: 1,
+      DATABASE_IDLE_TRANSACTION_SESSION_TIMEOUT_IN_MS: 10000,
       FAKE_PROVIDER_CREATION_LATENCY_IN_MS: 0,
       FAKE_PROVIDER_CREATION_OUTCOME: 'SUCCESS',
       FAKE_PROVIDER_CAPTURE_LATENCY_IN_MS: 0,
@@ -78,8 +92,23 @@ describe('getValidationSchemas', () => {
       'NODE_ENV',
       'PORT',
       'PROVIDER',
+      'DATABASE_URL',
     ]);
   });
+
+  it.each(['not-a-url', 'mysql://localhost:3306/db'])(
+    'parse_InvalidDatabaseUrl%s_FailsOnThatKey',
+    (url) => {
+      const result = getValidationSchemas().safeParse({
+        ...validEnv,
+        DATABASE_URL: url,
+      });
+
+      expect(result.error?.issues.map((issue) => issue.path)).toEqual([
+        ['DATABASE_URL'],
+      ]);
+    },
+  );
 
   it('parse_FakeProviderInProd_FailsOnProvider', () => {
     const result = getValidationSchemas().safeParse({

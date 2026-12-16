@@ -18,6 +18,23 @@ jobs:
       # Vacío en PRs de forks y de Dependabot (GitHub no les da secretos).
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
+    # Postgres para los e2e y el smoke test (AppModule hace SELECT 1 al
+    # arrancar). Mismos valores que DATABASE_URL de .env.example.
+    services:
+      postgres:
+        image: postgres:17.6-alpine
+        env:
+          POSTGRES_USER: ftp
+          POSTGRES_PASSWORD: ftp_dev_password
+          POSTGRES_DB: ftp
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ftp -d ftp"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
     strategy:
       matrix:
         node-version: [24.x]
@@ -55,6 +72,10 @@ jobs:
       - name: SonarQube Cloud analysis
         if: env.SONAR_TOKEN != ''
         uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6.0.0
+
+      # Testcontainers levanta su propio Postgres; ubuntu-latest trae Docker.
+      - name: Run integration tests
+        run: npm run test:integration
 
       - name: Run E2E tests
         run: npm run test:e2e
