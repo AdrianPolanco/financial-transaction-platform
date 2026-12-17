@@ -27,7 +27,10 @@
     "secrets:staged": "node scripts/secret-scan.mjs --staged",
     "secrets:history": "node scripts/secret-scan.mjs --history",
     "db:up": "docker compose up -d --wait postgres",
-    "db:down": "docker compose down"
+    "db:down": "docker compose down",
+    "db:migrate": "docker compose run --rm flyway migrate",
+    "db:info": "docker compose run --rm flyway info",
+    "db:validate": "docker compose run --rm flyway validate"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
