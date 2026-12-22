@@ -1,0 +1,1 @@
+ALTER TABLE payments ADD CONSTRAINT chk_captured_and_refund_minors_are_lesser_than_amount_minor CHECK (captured_minor <= amount_minor AND refunded_minor <= amount_minor)

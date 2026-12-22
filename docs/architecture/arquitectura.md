@@ -385,7 +385,7 @@ Es una **propuesta de partida**. La definición final sale de la migración de c
 - **Identificadores:** `uuid` generado por la aplicación, de modo que el id existe antes del `INSERT` (sirve para claves estables hacia Stripe y para correlación). Las tablas de solo-agregar con orden natural (`payment_events`, `audit_log`, `ledger_lines`) usan `bigint GENERATED ALWAYS AS IDENTITY`.
 - **Dinero:** `amount_minor BIGINT` más `currency CHAR(3)` (ISO 4217). Nunca `numeric` ni `float` para el monto.
 - **Fechas:** `timestamptz`, siempre en UTC.
-- **Estados:** `TEXT` con `CHECK (status IN (...))` y no tipos `ENUM`: agregar un valor a un `CHECK` es una migración simple.
+- **Estados:** `TEXT` con `CHECK`, nunca tipos `ENUM`: agregar un valor a un `CHECK` es una migración simple. El estado del pago se declara **una sola vez** como `DOMAIN payment_status AS text` con su `CHECK (VALUE IN (...))`, y lo usan `payments.status`, `payment_events.from_status` y `payment_events.to_status`. Así la lista vive en un solo sitio y solo guarda estados **internos** (el estado del proveedor se traduce antes de persistir). Para agregar un estado: `ALTER DOMAIN payment_status DROP CONSTRAINT ...` y `ADD CONSTRAINT ...` en el mismo archivo de migración, de modo que corran en una sola transacción. El resto de estados (idempotencia, webhooks, outbox, etc.) siguen con `TEXT` + `CHECK` propios, porque cada uno tiene su lista.
 - **JSON:** `JSONB`.
 - Todo es `NOT NULL` salvo que se indique. Las claves foráneas y las restricciones llevan nombre explícito.
 
@@ -395,7 +395,7 @@ Es una **propuesta de partida**. La definición final sale de la migración de c
 |---|---|---|
 | `id` | `uuid` PK | |
 | `client_id` | `uuid` FK → `api_clients` | Se agrega en la fase 4 (ownership). |
-| `status` | `text` | `CHECK` con la lista final de estados (sección 11.2). |
+| `status` | `payment_status` | Dominio con la lista final de estados (sección 11.2). |
 | `amount_minor` | `bigint` | `CHECK (amount_minor > 0)`. Monto autorizado. |
 | `currency` | `char(3)` | |
 | `exponent` | `int` | `CHECK (exponent >= 0)`|
@@ -422,14 +422,17 @@ Historia de cambios de estado **del pago**. Solo se agrega.
 |---|---|---|
 | `id` | `bigint` identity PK | Da el orden. |
 | `payment_id` | `uuid` FK → `payments` | |
-| `from_status` | `text` NULL | Nulo en la creación. |
-| `to_status` | `text` | |
+| `from_status` | `payment_status` NULL | Nulo en la creación. El dominio acepta `NULL`. |
+| `to_status` | `payment_status` | |
 | `reason` | `text` | Por ejemplo `api.create`, `webhook.payment_intent.succeeded`, `reconciliation`. |
 | `source_ref` | `text` NULL | Id del evento del proveedor o del mensaje que lo causó. |
 | `correlation_id` | `text` NULL | |
 | `occurred_at` | `timestamptz` | |
 
-Índice `(payment_id, id)`.
+Restricciones e índices:
+
+- `CHECK (from_status IS NOT NULL OR to_status = 'CREATION_PENDING')`: solo la creación puede venir sin estado anterior. La validez de los valores la da el dominio `payment_status`, no un `CHECK` repetido en esta tabla.
+- Índice `(payment_id, id)`.
 
 #### `idempotency_keys` (fase 3)
 
