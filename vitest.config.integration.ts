@@ -12,7 +12,7 @@ export default defineConfig({
     include: ['**/*.integration-spec.ts'],
     // Descargar la imagen y arrancar Postgres tarda más que un test normal.
     testTimeout: 30_000,
-    hookTimeout: 120_000,
+    hookTimeout: 300_000,
     // Cada archivo levanta su propio contenedor: sin compartir estado.
     env: { ...exampleEnv, NODE_ENV: 'test' },
   },
