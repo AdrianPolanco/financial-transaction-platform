@@ -7,6 +7,7 @@ export enum ErrorKind {
   Conflict = 'conflict',
   BusinessRule = 'business-rule',
   Unexpected = 'unexpected',
+  Unavailable = 'unavailable',
 }
 
 /** Códigos estables por defecto; los módulos pueden definir los suyos. */
@@ -18,6 +19,7 @@ export const ErrorCode = {
   Conflict: 'CONFLICT',
   BusinessRule: 'BUSINESS_RULE_VIOLATION',
   Unexpected: 'UNEXPECTED_ERROR',
+  Unavailable: 'UNAVAILABLE',
 } as const;
 
 export const UNEXPECTED_ERROR_MESSAGE = 'An unexpected error occurred.';
@@ -113,5 +115,13 @@ export class UnexpectedError extends AppError {
     options: AppErrorOptions = {},
   ) {
     super(options.code ?? ErrorCode.Unexpected, message, options.cause);
+  }
+}
+
+export class UnavailableError extends AppError {
+  readonly kind = ErrorKind.Unavailable;
+
+  constructor(message: string, options: AppErrorOptions = {}) {
+    super(options.code ?? ErrorCode.Unavailable, message, options.cause);
   }
 }

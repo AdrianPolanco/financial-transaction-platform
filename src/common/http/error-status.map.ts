@@ -10,4 +10,5 @@ export const ERROR_STATUS: Readonly<Record<ErrorKind, HttpStatus>> = {
   [ErrorKind.Conflict]: HttpStatus.CONFLICT,
   [ErrorKind.BusinessRule]: HttpStatus.UNPROCESSABLE_ENTITY,
   [ErrorKind.Unexpected]: HttpStatus.INTERNAL_SERVER_ERROR,
+  [ErrorKind.Unavailable]: HttpStatus.SERVICE_UNAVAILABLE,
 };

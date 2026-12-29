@@ -25,6 +25,7 @@ const ERROR_TITLE: Readonly<Record<ErrorKind, string>> = {
   [ErrorKind.Conflict]: 'Conflict with the current state',
   [ErrorKind.BusinessRule]: 'Business rule violated',
   [ErrorKind.Unexpected]: 'Internal server error',
+  [ErrorKind.Unavailable]: 'Service unavailable',
 };
 
 /** Cuerpo de error según RFC 9457; `code` y `errors` son extensiones. */

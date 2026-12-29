@@ -16,6 +16,8 @@ import {
   DATABASE_URL,
   APPLICATION_NAME,
 } from '../configuration/validation/schemas/index.js';
+import { TransactionManager } from './application/ports/transaction-manager.port.js';
+import { PgTransactionManager } from './infrastructure/adapters/transaction-manager.adapter.js';
 
 // OID de BIGINT (int8) en PostgreSQL.
 const INT8_OID = 20;
@@ -88,8 +90,12 @@ const parseBigintAsString = (value: string): string => value;
         return pool;
       },
     },
+    {
+      provide: TransactionManager,
+      useClass: PgTransactionManager,
+    },
   ],
-  exports: [Pool],
+  exports: [Pool, TransactionManager],
 })
 export class DatabaseModule implements OnApplicationShutdown, OnModuleInit {
   constructor(private readonly pool: Pool) {}
